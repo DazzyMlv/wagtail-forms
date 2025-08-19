@@ -1,0 +1,113 @@
+{% extends "wagtailadmin/generic/base.html" %}
+{% load wtforms_filters humanize i18n wagtailadmin_tags l10n %}
+
+{% block main_content %}
+    {% block fields_output %}
+
+        {% if fields %}
+        
+            <h2 class="w-panel__heading" style="cursor: auto; margin-top: 2rem; ; margin-bottom: 2rem;">Submission Info</h2>
+            <table class="listing">
+                <tbody>
+                    <tr>
+                        <td class="title">
+                            <h2>Entry</h2>
+                        </td>
+                        <td>#{{object.id}}</td>
+                    </tr>
+                    <tr>
+                        <td class="title">
+                            <h2>Submitted</h2>
+                        </td>
+                        <td>{{object.submitted_at|naturaltime}}</td>
+                    </tr>
+                    <tr>
+                        <td class="title">
+                            <h2>Referer</h2>
+                        </td>
+                        <td>{% if object.referer %}<a href="{{object.referer}}" target="_blank">{{object.referer}}</a> {% else %}-{% endif %} </td>
+                    </tr>
+                    <tr>
+                        <td class="title">
+                            <h2>Form</h2>
+                        </td>
+                        {% url 'wtforms:edit' object.form.pk as wtform %}
+                        <td><a href="{{wtform}}">{{object.form}}</a></td>
+                    </tr>
+                    <tr>
+                        <td class="title">
+                            <h2>Form Class</h2>
+                        </td>
+                        <td>{% if object.form_class %}{{object.form_class}} {% else %}-{% endif %} </td>
+
+                    </tr>
+                    <tr>
+                        <td class="title">
+                            <h2>Location</h2>
+                        </td>
+                        <td>{% if object.location %}{{object.location}} {% else %}-{% endif %} </td>
+                    </tr>
+                    <tr>
+                        <td class="title">
+                            <h2>Browser</h2>
+                        </td>
+                        <td>{% if object.ua %}{{object.ua.user_agent.family}}{% else %}-{% endif %} </td>
+
+                    </tr>
+                    <tr>
+                        <td class="title">
+                            <h2>Device</h2>
+                        </td>
+                        <td>{% if object.ua %}{{object.ua.os.family}}{% else %}-{% endif %} </td>
+
+                    </tr>
+                    <tr>
+                        <td class="title">
+                            <h2>User</h2>
+                        </td>
+                        <td>{% if object.user %}{{object.user}} {% else %}-{% endif %} </td>
+                    </tr>
+                    <tr>
+                        <td class="title">
+                            <h2>IP Address</h2>
+                        </td>
+                        <td>{{object.ip_address}}</td>
+                    </tr>
+                    <tr>
+                        <td class="title">
+                            <h2>User Agent</h2>
+                        </td>
+                        <td>{{object.user_agent}}</td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+
+            {% panel id="listings" heading="Form Data" %}
+
+                <table class="listing chooser">
+                    <thead>
+                        <tr class="title">
+                            <th>Fields</th>
+                            <th>Values</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        {% for field, value in object.form_data_humanized.items %}
+                        <tr>
+                            <td class="title">
+                                <h2>{{ field}}</h2>
+                            </td>
+                            <td>{{value}}</td>
+                        </tr>
+                        {% endfor %}
+                        
+                    </tbody>
+                </table>
+            {% endpanel %}
+        {% endif %}
+    {% endblock %}
+
+{% endblock %}
+
