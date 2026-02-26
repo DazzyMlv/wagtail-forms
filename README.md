@@ -144,6 +144,7 @@ Install the project in editable mode and any example requirements if present:
 ```bash
 uv sync --group dev --group test
 uv add --dev --editable . # OR pip install -e .
+pre-commit install
 ```
 
 ### Initialize the example project
@@ -187,6 +188,7 @@ flake8 src tests
 Make small, focused commits. Example workflow:
 
 ```bash
+pre-commit run --all-files
 git add -A
 git commit -m "core: improve development docs and example setup"
 git push -u origin feat/dev-setup
