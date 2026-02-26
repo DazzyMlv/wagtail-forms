@@ -267,6 +267,15 @@ wheels = [
 ]
 
 [[package]]
+name = "conventional-pre-commit"
+version = "4.4.0"
+source = { registry = "https://pypi.org/simple/" }
+sdist = { url = "https://files.pythonhosted.org/packages/eb/6a/c4c902f9526c026b8f5d59ac099028bea7acb2415d5f6603668e92dfa22c/conventional_pre_commit-4.4.0.tar.gz", hash = "sha256:5426bef9039a162c3203cc7de3624954dea7120af8dec6f878d8f1c83c58af7b", size = 27161, upload-time = "2026-02-18T19:14:53.042Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/3f/26/affaaa8928f04729d0e69b33b4643a9713eaa270e9712892347f3c683ce5/conventional_pre_commit-4.4.0-py3-none-any.whl", hash = "sha256:5d266cb32a857344e1c4d87660c290cca1646d1ae480dcef6388e27bbc7f022f", size = 16825, upload-time = "2026-02-18T19:14:51.485Z" },
+]
+
+[[package]]
 name = "coverage"
 version = "7.13.4"
 source = { registry = "https://pypi.org/simple/" }
@@ -2086,7 +2095,7 @@ wheels = [
 
 [[package]]
 name = "wagtail-forms"
-version = "0.0.0"
+version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },
@@ -2097,6 +2106,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "build" },
+    { name = "conventional-pre-commit" },
     { name = "django-extensions" },
     { name = "gprof2dot" },
     { name = "ipython" },
@@ -2127,12 +2137,13 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "build", specifier = ">=1.2.2.post1" },
+    { name = "conventional-pre-commit", specifier = ">=4.4.0" },
     { name = "django-extensions", specifier = ">=4.1" },
     { name = "gprof2dot", specifier = ">=2025.4.14" },
     { name = "ipython", specifier = ">=9.10.0" },
     { name = "mypy", specifier = ">=1.15.0" },
-    { name = "pre-commit", specifier = ">=4.2.0" },
-    { name = "pre-commit-hooks", specifier = ">=5.0.0" },
+    { name = "pre-commit", specifier = ">=4.5.0" },
+    { name = "pre-commit-hooks", specifier = ">=6.0.0" },
     { name = "project-version-manager", specifier = ">=0.1.1" },
     { name = "pytest-asyncio", specifier = ">=0.26.0" },
     { name = "ruff", specifier = ">=0.11.8" },
