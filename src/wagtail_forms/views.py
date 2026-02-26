@@ -22,34 +22,6 @@ from wagtail.admin.widgets.button import (
 
 from .models import Form, FormSubmission
 
-# from wagtail.contrib.forms.views.get_submissions_list_view
-# class NotFoundView(View):
-#     def get(self, request, *args, **kwargs):
-#         raise Http404()
-
-#     def post(self, request, *args, **kwargs):
-#         raise Http404()
-
-#     def put(self, request, *args, **kwargs):
-#         raise Http404()
-
-#     def delete(self, request, *args, **kwargs):
-#         raise Http404()
-
-
-# class NotFoundView(IndexView):
-#     def get(self, request, *args, **kwargs):
-#         raise Http404()
-
-#     def post(self, request, *args, **kwargs):
-#         raise Http404()
-
-#     def put(self, request, *args, **kwargs):
-#         raise Http404()
-
-#     def delete(self, request, *args, **kwargs):
-#         raise Http404()
-
 
 class NotFoundView(View):
     def dispatch(self, request, *args, **kwargs):
@@ -59,8 +31,6 @@ class NotFoundView(View):
 
 class SubmissionIndexView(IndexView):
     page_title = 'Submissions'
-    # page_subtitle = 'WT Forms Submissions'
-    # icon = 'form'
     list_export = [
         'pk',
         'form',
@@ -84,46 +54,19 @@ class SubmissionIndexView(IndexView):
     @cached_property
     def header_buttons(self):
         buttons = []
-        # more_buttons = []
-        # more_buttons.append(
-        #     ListingButton(
-        #         _('Edit'),
-        #         url='https://google.com',
-        #         icon_name='edit',
-        #         attrs={'aria-label': _("Edit '%(title)s'") % {'title': str(instance)}},
-        #         priority=10,
-        #     )
-        # )
-
-        # buttons.append(
-        #     ButtonWithDropdown(
-        #         buttons=more_buttons,
-        #         icon_name='dots-horizontal',
-        #         attrs={
-        #             'aria-label': _("More options for '%(title)s'") % {'title': str(instance)},
-        #         },
-        #     )
-        # )
 
         return buttons
 
     def setup(self, request, *args, **kwargs):
         super().setup(request, *args, **kwargs)
-        # print(f'SubmissionIndexView setup called with args: {args}, kwargs: {kwargs}')
-        # self.form = request.GET.get('clear_report')
         self.form_id = kwargs.get('form_id', None)
 
     def dispatch(self, request, *args, **kwargs):
-        # print(*args)
-        # print(f'SubmissionIndexView dispatch called with args: {args}, kwargs: {kwargs}')
         return super().dispatch(request, *args, **kwargs)
 
     def get_filename(self):
         filename = super().get_filename()
         return f'{filename}-{datetime.datetime.today().strftime("%Y-%m-%d_%H-%M-%S")}'
-
-    # def get_title_column_url(self, instance):
-    #     return self.get_submission_url(instance)
 
     def _get_title_column(self, field_name, column_class=TitleColumn, **kwargs):
         column_class = self._get_title_column_class(column_class)
@@ -200,9 +143,6 @@ class SubmissionIndexView(IndexView):
     def get_add_url(self):
         return None
 
-    # def get_index_results_url(self):
-    #     return None
-
     def get_queryset(self):
         """Return the base queryset, ensuring it has a default order to avoid pagination issues."""
         queryset = super().get_queryset()
@@ -220,29 +160,6 @@ class SubmissionIndexView(IndexView):
 
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
-
-        # try:
-        #     id_index = context['view'].list_display.index('id')
-        # except ValueError:
-        #     id_index = None
-
-        # # if id_index is not None:
-        # #     # print(f"ID index found: {id_index}")
-        # #     # context['view'].list_display[id_index] = 'id'
-        # #     context['view'].list_display[id_index] = Column(
-        # #         'id',
-        # #         label=_('ID'),
-        # #         accessor='pk',
-        # #         width='10%',
-        # #         sort_key='pk',
-        # #     )
-        # # else:
-        # #     # print("ID index not found")
-        # #     pass
-        # if id_index is not None:
-        #     context['view'].list_display.pop(id_index)
-
-        # print(context['view'].list_display)
 
         return context
 
@@ -319,10 +236,6 @@ class SubmissionViewSet(ModelViewSet):
     # add_view_class = NotFoundView
     form_fields = ['ip_address', 'user_agent', 'referer']
 
-    # @cached_property
-    # def add_view_class(self):
-    #     return 'fforms/submissions'
-
     @cached_property
     def name(self) -> str:
         return 'wtforms/submissions'
@@ -332,24 +245,15 @@ class SubmissionViewSet(ModelViewSet):
         fields = [
             # '__str__',
             'id',
-            'submitted_at',
             'form',
             'is_read',
             'ip_address',
             'referer',
             'browser',
             'device',
-            # Column(
-            #     'user_agent',
-            #     label=_('User Agent'),
-            #     accessor='user_agent',
-            #     width='20%',
-            #     # sort_key='submissions',
-            # ),
+            'submitted_at',
         ]
 
-        # if self.form_id:
-        #     fields.insert(0, 'form')
         return fields
 
     @cached_property
@@ -381,31 +285,20 @@ class SubmissionViewSet(ModelViewSet):
         urlpatterns = [
             path('', self.index_view, name='index'),
             path('results/', self.index_results_view, name='index_results'),
-            # path('new/', NotFoundView.as_view(), name='add'),
-            # path('<str:form_id>/', self.index_view, name='index_specific'),
             path('view/<str:pk>/', self.inspect_view, name='inspect'),
             path('delete/<str:pk>/', self.delete_view, name='delete'),
-            # path('edit/<str:pk>/', NotFoundView.as_view(), name='edit'),
-            # path('history/<str:pk>/', NotFoundView.as_view(), name='history'),
-            # path('history-results/<str:pk>/', NotFoundView.as_view(), name='history_results'),
-            # path('usage/<str:pk>/', NotFoundView.as_view(), name='usage'),
         ]
 
         return urlpatterns
 
 
-# class SubmissionView(ModelViewSet):
-#     form_fields = ['ip_address', 'user_agent', 'referer']
-#     model = FormSubmission
-
-
 class FormIndexView(IndexView):
-    # submission_url_name = 'wtforms:submissions:index_specific'
     submission_url_name = 'wtforms:submissions:index'
 
     @cached_property
     def header_buttons(self):
-        buttons = super().header_buttons
+        # buttons = super().header_buttons
+        buttons = []
 
         buttons.append(
             HeaderButton(
@@ -416,40 +309,11 @@ class FormIndexView(IndexView):
         )
         return buttons
 
-    # def get_object_list_display_url(self, instance):
-    #     # Create link to the SubmissionsViewSet, filtered by form
-    #     url = reverse("wagtailadmin_view:submission_index")  # adjust if renamed
-    #     return f"{url}?form__id__exact={instance.pk}"
-
     def get_submission_url(self, instance):
-        # if self.edit_url_name and self.user_has_permission("change"):
-        #     return reverse(self.submission_url_name, args=(quote(instance.pk),))
-        # return reverse(self.submission_url_name, args=(quote(instance.pk),))
         query = {
             'form': quote(instance.pk),
         }
         return reverse(self.submission_url_name, query=query)
-
-    # def get_title_column_url(self, instance):
-    #     return self.get_submission_url(instance)
-
-    # def _get_title_column(self, field_name, column_class=TitleColumn, **kwargs):
-    #     column_class = self._get_title_column_class(column_class)
-
-    #     def get_url(instance):
-    #         """Return the URL for the instance, either edit or inspect."""
-    #         if submission_url := self.get_title_column_url(instance):
-    #             return submission_url
-    #         return self.get_inspect_url(instance)
-
-    #     if not self.model:
-    #         return column_class(
-    #             'name',  # type: ignore
-    #             label=_('Name'),
-    #             accessor=str,
-    #             get_url=get_url,
-    #         )
-    #     return self._get_custom_column(field_name, column_class, get_url=get_url, **kwargs)  # type: ignore
 
     def get_list_more_buttons(self, instance):
         buttons = super().get_list_more_buttons(instance)
@@ -513,29 +377,6 @@ class FormEditView(EditView):
         return reverse(self.submission_url_name, query=query)
 
 
-# class ActionButtonColumn(ButtonsColumnMixin, TitleColumn):
-#     """
-#     Custom column for action buttons in the listing view.
-#     This allows for custom buttons to be added to the listing view.
-#     """
-
-#     def __init__(self, buttons: Iterable[Button], *args, **kwargs):
-#         self.label = kwargs.pop("label", _("Action"))
-#         self.buttons = buttons
-
-#         super().__init__(
-#             f"_listing_button_{self.label}",
-#             *args,
-#             label=self.label,
-#             # sort_key=self.sort_key,
-#             **kwargs,
-#         )
-
-#     # def get_buttons(self, instance, parent_context):
-#     #     print(f"ActionButtonColumn get_buttons called with instance: {instance}, parent_context: {parent_context}")
-#     #     return super().get_buttons(instance, parent_context)
-
-
 class FormViewSet(ModelViewSet):
     model = Form
     page_title = 'Forms'
@@ -562,22 +403,14 @@ class FormViewSet(ModelViewSet):
     @cached_property
     def list_display(self) -> list:
         return [
-            'label',
-            # ActionButtonColumn(
-            #     buttons=self.get_list_buttons,
-            #     # buttons=[
-            #     #     Button(
-            #     #         _('Submissions'),
-            #     #         url=self.submission_view.get_url('index_specific', form_id='{{ pk }}'),
-            #     #         icon_name='view',
-            #     #         attrs={'aria-label': _("View submissions for '%(title)s'") % {'title': '{{ label }}'}},
-            #     #     ),
-            #     # ],
-            #     name='label',
-            #     url_name='wtforms:edit',
-            #     accessor='label',
-            #     label=_('Form'),
-            # ),
+            # 'label',
+            TitleColumn(
+                name='label',
+                get_url=self.get_submission_url,
+                label=_('Form'),
+                accessor='label',
+                width='50%',
+            ),
             TitleColumn(
                 name='submissions_count',
                 get_url=self.get_submission_url,
@@ -611,7 +444,6 @@ class FormViewSet(ModelViewSet):
 
     def get_submission_view_kwargs(self, **kwargs):
         view_kwargs = {
-            # "template_name": self.index_template_name,
             **kwargs,
         }
 
@@ -619,9 +451,7 @@ class FormViewSet(ModelViewSet):
 
     def get_urlpatterns(self):
         urlpatterns = super().get_urlpatterns()
-        # submission_view = self.submission_view_class()
         urlpatterns += [
-            # path("submissions/<str:pk>/", self.submission_view, name="submissions"),
             path(
                 'submissions/',
                 include(
@@ -629,17 +459,6 @@ class FormViewSet(ModelViewSet):
                     namespace='submissions',
                 ),
             ),
-            # path("submissions/<str:pk>/", include(submission_view.get_urlpatterns())),
-            # path(
-            #     'fforms/',
-            #     self.as_view(),
-            #     name=self.index_url_name,
-            # ),
-            # path(
-            #     'fforms/results/',
-            #     self.as_view(results_only=True),
-            #     name=self.results_url_name,
-            # ),
         ]
 
         return urlpatterns

@@ -25,6 +25,12 @@ BASE_DIR = PROJECT_DIR.parent
 
 INSTALLED_APPS = [
     'wagtail_forms',
+    'example.apps.website',
+    'django_extensions',
+    'wagtail.contrib.styleguide',
+    'wagtail.contrib.table_block',
+    'django.contrib.humanize',
+    'django.contrib.sitemaps',
     'wagtail.contrib.settings',
     'wagtail.contrib.forms',
     'wagtail.contrib.redirects',
@@ -79,7 +85,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'project.wsgi.application'
+WSGI_APPLICATION = 'example.wsgi.application'
 
 
 # Database

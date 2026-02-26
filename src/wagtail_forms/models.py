@@ -65,17 +65,17 @@ class Form(models.Model):
         )
 
     @classmethod
-    def submit(cls, *, request: HttpRequest, label: str, form: forms.Form, **kwargs) -> 'Form':
+    def submit(cls, *, request: HttpRequest, label: str, form: forms.Form, **kwargs) -> 'FormSubmission':
         """Create or get a form instance by label and process the form submission."""
         fm, _ = cls.objects.get_or_create(
             label=label,
         )
-        fm.process(
+        submission = fm.process(
             request=request,
             form=form,
         )
 
-        return fm
+        return submission
 
     class Meta:
         verbose_name = _('Form')

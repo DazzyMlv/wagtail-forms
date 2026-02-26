@@ -30,7 +30,6 @@
         {# Override this in templates to add extra stylesheets #}
         {% endblock %}
 
-        {% render_header_scripts %}
     </head>
 
     <body class="{% block body_class %}{% endblock %}">
@@ -45,6 +44,5 @@
         {# Override this in templates to add extra javascript #}
         {% endblock %}
 
-        {% render_footer_scripts %}
     </body>
 </html>

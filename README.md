@@ -15,6 +15,7 @@ Lightweight utilities to collect and manage ad-hoc Django/Wagtail form submissio
 - Python 3.11+
 - Django (compatible release for your project)
 - Wagtail (compatible release for your project)
+- django.contrib.humanize must be added to INSTALLED_APPS in your Django settings (required by package templates)
 
 This project's `pyproject.toml` specifies `requires-python = ">=3.11"` — pick Django/Wagtail versions that match your site.
 
@@ -23,7 +24,7 @@ This project's `pyproject.toml` specifies `requires-python = ">=3.11"` — pick 
 Install from source (editable) for development:
 
 ```bash
-pip install -e .
+pip install wagtail-forms
 ```
 
 Then add the app to `INSTALLED_APPS` in your Django settings:
@@ -32,6 +33,7 @@ Then add the app to `INSTALLED_APPS` in your Django settings:
 INSTALLED_APPS = [
  # ...
  'wagtail_forms',
+ 'django.contrib.humanize',
 ]
 ```
 

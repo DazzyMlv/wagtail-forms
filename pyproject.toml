@@ -53,7 +53,9 @@ documentation = "https://github.com/dazzymlv/wagtail-forms/blob/main/README.md"
 [dependency-groups]
 dev = [
     "build>=1.2.2.post1",
+    "django-extensions>=4.1",
     "gprof2dot>=2025.4.14",
+    "ipython>=9.10.0",
     "mypy>=1.15.0",
     "pre-commit-hooks>=5.0.0",
     "pre-commit>=4.2.0",
@@ -63,6 +65,7 @@ dev = [
     "twine>=6.1.0",
     "wagtail-forms",
     "wagtail>=6.4.3",
+    "werkzeug>=3.1.6",
 ]
 test = ["pytest>=8.3.5", "pytest-cov>=6.1.1", "tox>=4.25.0"]
 
