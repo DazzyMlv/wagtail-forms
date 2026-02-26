@@ -22,4 +22,3 @@ class Form(forms.Form):
         )
 
         return submission
-

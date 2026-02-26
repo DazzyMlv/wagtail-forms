@@ -100,13 +100,12 @@ class FormSubmission(SubmissionMetadataMixin, models.Model):
         blank=True,
         null=True,
     )
-    is_read = models.BooleanField(verbose_name="Read", default=False)
+    is_read = models.BooleanField(verbose_name='Read', default=False)
     # read_at = models.DateTimeField(null=True, blank=True)
 
     @property
     def form_data_humanized(self):
         """Return the form data as a dictionary with human-readable keys."""
-
         form_data = {}
 
         form_instance = self.get_form_instance()
@@ -150,7 +149,7 @@ class FormSubmission(SubmissionMetadataMixin, models.Model):
 
         location = get_location_from_ip(self.ip_address) if self.ip_address else None
         if location and location.get('city') and location.get('country'):
-            return f"{location['city']}, {location['country']}"
+            return f'{location["city"]}, {location["country"]}'
 
         return None
 
@@ -195,7 +194,6 @@ class FormSubmission(SubmissionMetadataMixin, models.Model):
 
     def get_form_instance(self) -> forms.Form | None:
         """Return a bound form instance using stored data."""
-
         form_class = self.get_form_class()
         if not form_class:
             return None

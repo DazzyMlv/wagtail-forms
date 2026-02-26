@@ -4,5 +4,5 @@ from .views import ContactView, SubscribeView
 
 urlpatterns = [
     path('contact/', ContactView.as_view(), name='contact'),
-    path("subscribe/", SubscribeView.as_view(), name="subscribe"),
+    path('subscribe/', SubscribeView.as_view(), name='subscribe'),
 ]

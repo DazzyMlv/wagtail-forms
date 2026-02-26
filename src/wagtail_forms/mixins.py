@@ -42,7 +42,6 @@ class SubmissionMetadataMixin(models.Model):
             'ip_address': self.ip_address,
             'referer': self.referer,
             'user_agent': self.user_agent,
-            
         }
 
     class Meta:

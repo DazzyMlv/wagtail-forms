@@ -17,7 +17,7 @@ class ContactView(View):
         form = ContactForm(request.POST)
 
         if form.is_valid():
-            submission = Form.submit(
+            Form.submit(
                 request=request,
                 label='Contact Us',
                 form=form,
@@ -33,7 +33,7 @@ class SubscribeView(View):
     def post(self, request, *args, **kwargs):
         form = SubscribeForm(request.POST)
         if form.is_valid():
-            submission = form.submit(request=request)
+            form.submit(request=request)
             messages.success(request, 'Almost finished. Please check your email and verify.')
         else:
             messages.error(request, 'Oops. Something went wrong.')

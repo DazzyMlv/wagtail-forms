@@ -11,5 +11,5 @@ class ContactForm(forms.Form):
 
 
 class SubscribeForm(Form):
-    _label = "Subscribe"
+    _label = 'Subscribe'
     email = forms.EmailField(label='Email Address', required=True, help_text='Enter your email address to subscribe.')

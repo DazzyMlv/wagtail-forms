@@ -198,7 +198,7 @@ class SubmissionInspectView(InspectView):
         return obj
 
     def get_page_subtitle(self):
-        return f"#{self.object.pk}"
+        return f'#{self.object.pk}'
 
     def get_breadcrumbs_items(self):
         return self.breadcrumbs_items + [
