@@ -1,7 +1,7 @@
 [project]
 name = "wagtail-forms"
 version = "0.0.0"
-description = "Reusable Wagtail/Django lib providing flexible forms."
+description = "Reusable Wagtail flexible forms."
 authors = [
     { name = "Dazzy Mlv", email = "23006212+DazzyMlv@users.noreply.github.com" },
 ]
@@ -57,7 +57,6 @@ dev = [
     "pytest-asyncio>=0.26.0",
     "ruff>=0.11.8",
     "twine>=6.1.0",
-    "taskipy>=1.14.1",
     "wagtail-forms",
     "wagtail>=6.4.3",
 ]
@@ -66,18 +65,6 @@ test = ["pytest>=8.3.5", "pytest-cov>=6.1.1", "tox>=4.25.0"]
 [build-system]
 requires = ["setuptools", "wheel"]
 build-backend = "setuptools.build_meta"
-
-[tool.taskipy.tasks]
-build = { cmd = "uv build", help = "Build package using uv" }
-default = "task --list"
-format = { cmd = "uv run ruff format . && uv run ruff check --fix --exit-zero && uv run pre-commit run --all-files && uv run mypy .", help = "Format, lint, run pre-commit hooks, and check type hints" }
-install = { cmd = "uv sync --group dev --group test", help = "Install development and test dependencies using uv" }
-install_editable = "uv add --dev --editable ."
-profiling = "uv run python -m cProfile -o profile -m pytest -l && uv run gprof2dot -f pstats profile | dot -Tpng -o profile.png"
-publish = { cmd = "uv publish --index pypi", help = "Publish the package to pypi using uv" }
-publish-test = { cmd = "uv publish --index testpypi", help = "Publish the package to test pypi using uv" }
-push = "uv run git push --follow-tags origin $(shell git rev-parse --abbrev-ref HEAD) && git push origin --tags"
-test = "uv run pytest --cov=. --cov-report term:skip-covered --cov-report=html ."
 
 [tool.uv]
 package = true
@@ -194,4 +181,5 @@ wagtail_forms = [
     "docs/*",
     "tests/*",
     "uv.lock",
+    "example/*",
 ]

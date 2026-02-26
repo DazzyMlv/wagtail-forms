@@ -98,17 +98,104 @@ Ship templates live under `wagtail_forms/templates/wtforms/`. You can override t
 
 ## Development
 
-To work on the project locally:
+This project includes an example Wagtail project under the `example/` directory you can use to test and develop the library locally.
+
+Recommended steps (PowerShell / cross-platform commands shown):
+
+### Clone the repository
 
 ```bash
 git clone git@github.com:DazzyMlv/wagtail-forms.git
 cd wagtail-forms
-pip install -e . # OR uv
-python manage.py migrate
-python manage.py runserver
 ```
 
-Run linting or tests if you add them to the project. There are currently no test runners included by default.
+### Switch to a working branch
+
+```bash
+git switch -c feat/dev-setup
+```
+
+### Create a virtual environment
+
+```bash
+uv venv .venv
+```
+
+### Activate a virtual environment
+
+PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+POSIX (bash / macOS / Linux):
+
+```bash
+source .venv/bin/activate
+```
+
+### Install package and dependencies
+
+Install the project in editable mode and any example requirements if present:
+
+```bash
+uv sync --group dev --group test
+uv add --dev --editable . # OR pip install -e .
+```
+
+### Initialize the example project
+
+Run migrations and create a superuser:
+
+```bash
+python manage.py migrate
+python manage.py createsuperuser
+```
+
+### Run the example site
+
+Run with Django's development server:
+
+```bash
+python manage.py runserver # OR python manage.py runserver_plus
+```
+
+Or, if you prefer an ASGI server and the example exposes an ASGI app, you can run with `uvicorn` (install with `pip install uvicorn`):
+
+```bash
+# example: uvicorn example_project.asgi:application --reload --port 8000
+uvicorn example.asgi:application --reload
+```
+
+### Run tests and linters
+
+If you add tests or linters, run them:
+
+```bash
+# run project tests (if present)
+python -m pytest
+
+# run linters (if configured)
+flake8 src tests
+```
+
+### Commit and push your changes to GitHub
+
+Make small, focused commits. Example workflow:
+
+```bash
+git add -A
+git commit -m "core: improve development docs and example setup"
+git push -u origin feat/dev-setup
+# Open a PR on GitHub to merge into develop/main
+```
+
+Notes
+
+- The `example/` folder is intended to make it quick to smoke-test the library inside a minimal Wagtail project. Inspect its README or files for any example-specific setup steps.
+- Use the editable install (`pip install -e .` OR `uv add --dev --editable .`) so changes to `src/wagtail_forms` are picked up by the running example without reinstalling.
+- If you prefer Docker for development, you can add a small docker-compose setup that builds an image from this repo and runs the example project; that is not included by default.
 
 ## Contributing
 

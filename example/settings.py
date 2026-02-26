@@ -59,7 +59,7 @@ MIDDLEWARE = [
     'wagtail.contrib.redirects.middleware.RedirectMiddleware',
 ]
 
-ROOT_URLCONF = 'project.urls'
+ROOT_URLCONF = 'example.urls'
 
 TEMPLATES = [
     {
@@ -164,7 +164,7 @@ DATA_UPLOAD_MAX_NUMBER_FIELDS = 10_000
 
 # Wagtail settings
 
-WAGTAIL_SITE_NAME = 'project'
+WAGTAIL_SITE_NAME = 'example'
 
 # Search
 # https://docs.wagtail.org/en/stable/topics/search/backends.html

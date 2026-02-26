@@ -15,27 +15,25 @@ jobs:
     environment: Release
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.12'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-    - name: Install uv
-      run: |
-        curl -LsSf https://astral.sh/uv/install.sh | sh
+      - name: Install uv
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
 
-    - name: Install build backend
-      run:  uv pip install --system setuptools==80.7.1 wheel==0.45.1
+      - name: Install build backend
+        run: uv pip install --system setuptools==80.7.1 wheel==0.45.1
 
-    - name: Build the project
-      run: uv build
+      - name: Build the project
+        run: uv build
 
-    - name: Publish to PyPI
-      run: uv publish --index pypi
-      env:
-        UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
-
-
+      - name: Publish to PyPI
+        run: uv publish --index pypi
+        env:
+          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
