@@ -1,5 +1,8 @@
 import json
+
+import ua_parser
 from django import forms
+from django.conf import settings
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db import models
 from django.http import HttpRequest
@@ -7,16 +10,13 @@ from django.utils.translation import gettext_lazy as _
 from wagtail.admin.panels import (
     FieldPanel,
 )
-from django.conf import settings
-import ua_parser
 
 from .mixins import SubmissionMetadataMixin
 from .utils import get_client_ip
 
 
 class Form(models.Model):
-    """Represents a form type created dynamically in the admin.
-    """
+    """Represents a form type created dynamically in the admin."""
 
     label = models.CharField(
         verbose_name=_('label'),
@@ -65,17 +65,17 @@ class Form(models.Model):
         )
 
     @classmethod
-    def submit(cls, *, request: HttpRequest, label: str, form: forms.Form, **kwargs) -> 'Form':
+    def submit(cls, *, request: HttpRequest, label: str, form: forms.Form, **kwargs) -> 'FormSubmission':
         """Create or get a form instance by label and process the form submission."""
         fm, _ = cls.objects.get_or_create(
             label=label,
         )
-        fm.process(
+        submission = fm.process(
             request=request,
             form=form,
         )
 
-        return fm
+        return submission
 
     class Meta:
         verbose_name = _('Form')
@@ -87,12 +87,9 @@ class FormSubmission(SubmissionMetadataMixin, models.Model):
 
     Mimics Wagtail form submission behavior without requiring a page.
     """
+
     user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name='+'
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='+'
     )
     form = models.ForeignKey(Form, on_delete=models.CASCADE, related_name='submissions')
     form_data = models.JSONField(encoder=DjangoJSONEncoder)
@@ -103,13 +100,12 @@ class FormSubmission(SubmissionMetadataMixin, models.Model):
         blank=True,
         null=True,
     )
-    is_read = models.BooleanField(verbose_name="Read", default=False)
+    is_read = models.BooleanField(verbose_name='Read', default=False)
     # read_at = models.DateTimeField(null=True, blank=True)
 
     @property
     def form_data_humanized(self):
         """Return the form data as a dictionary with human-readable keys."""
-
         form_data = {}
 
         form_instance = self.get_form_instance()
@@ -126,48 +122,47 @@ class FormSubmission(SubmissionMetadataMixin, models.Model):
                 if isinstance(val, list):
                     val = ', '.join(val)
                 form_data[self.humanize_key(field)] = val
-        
+
         return form_data
 
     @property
     def form_data_json(self):
         """Return the form data as a JSON string."""
         return json.dumps(self.form_data, ensure_ascii=False)
-    
+
     @property
     def ua(self) -> ua_parser.Result | None:
         return ua_parser.parse(self.user_agent) if self.user_agent else None
-    
+
     @property
     def browser(self) -> str | None:
         return self.ua.user_agent.family if self.ua and self.ua.user_agent else None
-    
+
     @property
     def device(self) -> str | None:
         return self.ua.os.family if self.ua and self.ua.os else None
-    
+
     @property
     def location(self) -> str | None:
         """Get the location from the IP address using a utility function."""
         from .utils import get_location_from_ip
+
         location = get_location_from_ip(self.ip_address) if self.ip_address else None
         if location and location.get('city') and location.get('country'):
-            return f"{location['city']}, {location['country']}"
-        
+            return f'{location["city"]}, {location["country"]}'
+
         return None
-    
+
     panels = [
         FieldPanel('submitted_at', read_only=True),
         FieldPanel('ip_address', read_only=True),
         FieldPanel('referer', read_only=True),
         FieldPanel('user_agent', read_only=True),
         FieldPanel('form_data', read_only=True),
-        
     ]
 
     def __str__(self):
         return f'{self.form.label} #{self.pk}'
-        
 
     def get_data(self):
         data = super().get_data()
@@ -199,7 +194,6 @@ class FormSubmission(SubmissionMetadataMixin, models.Model):
 
     def get_form_instance(self) -> forms.Form | None:
         """Return a bound form instance using stored data."""
-        
         form_class = self.get_form_class()
         if not form_class:
             return None

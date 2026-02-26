@@ -5,6 +5,13 @@ profile
 .pdm-python
 .python-version
 
+# Ignore all files in any migrations in project example folder
+project/**/migrations/*
+
+# But do not ignore __init__.py
+!**/migrations/__init__.py
+
+
 
 # Created by https://www.toptal.com/developers/gitignore/api/python,windows,linux,macos,visualstudiocode,django,pythonvanilla
 # Edit at https://www.toptal.com/developers/gitignore?templates=python,windows,linux,macos,visualstudiocode,django,pythonvanilla

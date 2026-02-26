@@ -5,9 +5,8 @@
     {% block fields_output %}
 
         {% if fields %}
-            <div class="form-data" style="margin-top: 2rem; ; margin-bottom: 2rem;">
+            <div class="form-data">
                 <h2 class="w-panel__heading" style="cursor: auto; margin-top: 2rem; ; margin-bottom: 2rem;">Form Data</h2>
-        
                 <table class="listing chooser">
                     <thead>
                         <tr class="title">
@@ -16,7 +15,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        
+
                         {% for field, value in object.form_data_humanized.items %}
                         <tr>
                             <td class="title">
@@ -25,11 +24,11 @@
                             <td>{{value}}</td>
                         </tr>
                         {% endfor %}
-                        
+
                     </tbody>
                 </table>
             </div>
-        
+
             <div class="submission-info">
                 <h2 class="w-panel__heading" style="cursor: auto; margin-top: 2rem; ; margin-bottom: 2rem;">Submission Info</h2>
                 <table class="listing">
@@ -104,13 +103,11 @@
                             </td>
                             <td>{{object.user_agent}}</td>
                         </tr>
-                        
+
                     </tbody>
                 </table>
             </div>
-
         {% endif %}
     {% endblock %}
 
 {% endblock %}
-

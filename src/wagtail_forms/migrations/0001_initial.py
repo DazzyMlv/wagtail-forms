@@ -8,7 +8,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
@@ -20,7 +19,16 @@ class Migration(migrations.Migration):
             name='Form',
             fields=[
                 ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('label', models.CharField(db_index=True, help_text='The label of the form, used to identify it.', max_length=255, unique=True, verbose_name='label')),
+                (
+                    'label',
+                    models.CharField(
+                        db_index=True,
+                        help_text='The label of the form, used to identify it.',
+                        max_length=255,
+                        unique=True,
+                        verbose_name='label',
+                    ),
+                ),
             ],
             options={
                 'verbose_name': 'Form',
@@ -31,15 +39,69 @@ class Migration(migrations.Migration):
             name='FormSubmission',
             fields=[
                 ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('submitted_at', models.DateTimeField(default=django.utils.timezone.now, editable=False, help_text='The date and time when the form was submitted.', verbose_name='Submitted At')),
-                ('ip_address', models.GenericIPAddressField(blank=True, help_text='The IP address of the user who submitted the form.', null=True, verbose_name='IP Address')),
-                ('referer', models.URLField(blank=True, help_text='The URL of the page from which the form was submitted.', null=True, verbose_name='Referer')),
-                ('user_agent', models.TextField(blank=True, help_text='The browser or client software used to submit the form.', null=True, verbose_name='User Agent')),
+                (
+                    'submitted_at',
+                    models.DateTimeField(
+                        default=django.utils.timezone.now,
+                        editable=False,
+                        help_text='The date and time when the form was submitted.',
+                        verbose_name='Submitted At',
+                    ),
+                ),
+                (
+                    'ip_address',
+                    models.GenericIPAddressField(
+                        blank=True,
+                        help_text='The IP address of the user who submitted the form.',
+                        null=True,
+                        verbose_name='IP Address',
+                    ),
+                ),
+                (
+                    'referer',
+                    models.URLField(
+                        blank=True,
+                        help_text='The URL of the page from which the form was submitted.',
+                        null=True,
+                        verbose_name='Referer',
+                    ),
+                ),
+                (
+                    'user_agent',
+                    models.TextField(
+                        blank=True,
+                        help_text='The browser or client software used to submit the form.',
+                        null=True,
+                        verbose_name='User Agent',
+                    ),
+                ),
                 ('form_data', models.JSONField(encoder=django.core.serializers.json.DjangoJSONEncoder)),
-                ('form_class', models.TextField(blank=True, help_text='The django forms class used to create this form.', null=True, verbose_name='Form Class')),
+                (
+                    'form_class',
+                    models.TextField(
+                        blank=True,
+                        help_text='The django forms class used to create this form.',
+                        null=True,
+                        verbose_name='Form Class',
+                    ),
+                ),
                 ('is_read', models.BooleanField(default=False, verbose_name='Read')),
-                ('form', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='submissions', to='wtforms.form')),
-                ('user', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='+', to=settings.AUTH_USER_MODEL)),
+                (
+                    'form',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, related_name='submissions', to='wtforms.form'
+                    ),
+                ),
+                (
+                    'user',
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name='+',
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
                 'verbose_name': 'Submission',

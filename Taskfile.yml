@@ -6,7 +6,7 @@ env:
     ENV_FILE: .env
 
 vars:
-    PROJECT_NAME: project
+    PROJECT_NAME: example
     APP_NAME: mainapp
     PYTHON: .venv/bin/python
     MANAGE: python manage.py

@@ -1,0 +1,135 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block extra_css %}
+<style>
+  :root{
+    --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#6ee7b7;
+    --glass: rgba(255,255,255,0.03);
+    --radius:14px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  .contact-hero{
+    max-width:1100px;margin:48px auto;padding:40px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    border-radius:18px; display:grid; grid-template-columns:1fr 380px; gap:32px; color:#e6eef8;
+  }
+  @media (max-width:900px){ .contact-hero{ grid-template-columns:1fr; padding:24px } }
+  .card{ background:var(--card); padding:24px; border-radius:var(--radius); box-shadow:0 6px 24px rgba(2,6,23,0.6); }
+  h1{ margin:0 0 6px 0; font-size:1.8rem; letter-spacing:-0.02em }
+  p.lead{ margin:0 0 18px 0; color:var(--muted) }
+
+  form.field-grid{ display:grid; gap:12px; }
+  .field{
+    position:relative; background:var(--glass); padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.03);
+  }
+  .field label{ display:block; font-size:0.84rem; color:var(--muted); margin-bottom:6px }
+  .field input[type="text"], .field input[type="email"], .field textarea{
+    width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.04);
+    background:transparent; color:#e6eef8; outline:none; font-size:0.95rem;
+  }
+  .field textarea{ min-height:140px; resize:vertical; }
+  .actions{ display:flex; gap:10px; align-items:center; margin-top:12px }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; border:none; cursor:pointer;
+    background:linear-gradient(90deg, var(--accent), #34d399); color:#042018; font-weight:600;
+  }
+  .btn.ghost{ background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.03) }
+
+  .subscribe{
+    display:flex; flex-direction:column; gap:12px; align-items:stretch; justify-content:center; height:100%;
+  }
+  .subscribe .small{ color:var(--muted); font-size:0.9rem }
+  .success-note{ background:rgba(110,231,183,0.08); color:var(--accent); padding:8px 10px; border-radius:8px; font-weight:600; }
+
+  .meta{ display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; color:var(--muted); font-size:0.9rem }
+  .hr{ height:1px; background:rgba(255,255,255,0.02); margin:16px 0; border-radius:4px }
+
+  /* Nice input focus */
+  .field input:focus, .field textarea:focus {
+    box-shadow: 0 6px 18px rgba(16,185,129,0.08), inset 0 0 0 1px rgba(110,231,183,0.12);
+    border-color: rgba(110,231,183,0.18);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="contact-hero">
+  <div class="card">
+    <h1>Get in touch</h1>
+    <p class="lead">Have a question, feedback, or a project idea? Send a message and we'll respond as soon as we can.</p>
+
+    <form method="post" class="field-grid" action="/contact/">
+      {% csrf_token %}
+      <div class="field">
+        <label for="contact-name">Name</label>
+        <input id="contact-name" name="name" type="text" placeholder="Your full name" required autocomplete="name" />
+      </div>
+
+      <div class="field">
+        <label for="contact-email">Email</label>
+        <input id="contact-email" name="email" type="email" placeholder="you@domain.com" required autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <label for="contact-subject">Subject</label>
+        <input id="contact-subject" name="subject" type="text" placeholder="What is this about?" />
+      </div>
+
+      <div class="field">
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" placeholder="Write your message..." required></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" name="contact_submit" class="btn">Send Message</button>
+        <button type="reset" class="btn ghost">Reset</button>
+        <div style="margin-left:auto" class="meta">
+          <span>Response time: <strong>~24–48h</strong></span>
+        </div>
+      </div>
+    </form>
+
+    <div class="hr"></div>
+
+    <div style="display:flex;gap:12px;align-items:center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M12 2v20" stroke="rgba(255,255,255,0.08)" stroke-width="2"/></svg>
+      <div>
+        <div style="font-weight:700">Office</div>
+        <div class="small">Example City · Open Mon–Fri</div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="card subscribe">
+    <div>
+      <h2 style="margin:0 0 6px 0">Subscribe</h2>
+      <div class="small">Join our newsletter for product updates and tips.</div>
+    </div>
+
+    <form method="post" action="/subscribe/" style="display:flex;gap:10px;align-items:center" novalidate>
+      {% csrf_token %}
+      <div style="flex:1">
+        <label for="subscribe-email" class="small" style="display:block;margin-bottom:6px">Email</label>
+        <input id="subscribe-email" name="email" type="email" placeholder="you@domain.com" required autocomplete="email" />
+      </div>
+      <div>
+        <button type="submit" name="subscribe_submit" class="btn" style="white-space:nowrap">Subscribe</button>
+      </div>
+    </form>
+
+    <div class="meta" style="margin-top:8px">
+      <span class="small">No spam. Unsubscribe anytime.</span>
+      <span class="small">Privacy-friendly</span>
+    </div>
+
+    <div style="margin-top:auto">
+      <!-- Optionally show success state via template logic -->
+      {% if subscribe_success %}
+        <div class="success-note">Thanks — you're subscribed!</div>
+      {% endif %}
+    </div>
+  </aside>
+</section>
+{% endblock %}
