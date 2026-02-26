@@ -1,0 +1,258 @@
+version: "3"
+silent: true
+
+env:
+    DJANGO_SETTINGS_MODULE: "{{.PROJECT_NAME}}.settings"
+    ENV_FILE: .env
+
+vars:
+    PROJECT_NAME: project
+    APP_NAME: mainapp
+    PYTHON: .venv/bin/python
+    MANAGE: python manage.py
+    VENV_DIR: .venv
+    VENV: .venv\\Scripts\\activate
+
+# includes:
+#     docker: ./taskfiles/docker.yml # optional: docker tasks in separate file
+
+tasks:
+    help:
+        desc: Show available tasks
+        cmds:
+            - task --list
+
+    venv:
+        desc: Create virtual environment
+        cmds:
+            - test -d {{.VENV_DIR}} || uv venv {{.VENV_DIR}}
+
+    venv:activate:
+        internal: true
+        cmds:
+            - echo "Activating virtual environment..."
+            - . "{{.VENV_DIR}}\\Scripts\\activate"
+
+    venv:deactivate:
+        internal: true
+        cmds:
+            - echo "De-Activating virtual environment..."
+            - deactivate
+
+    install:
+        desc: Install development and test dependencies using uv
+        deps: [venv]
+        cmds:
+            - uv sync --group dev --group test
+            - uv add --dev --editable .
+
+    build:
+        desc: Build package using uv
+        cmds:
+            - uv build
+
+    publish:live:
+        desc: Publish the package to live pypi using uv
+        cmds:
+            - uv publish --index pypi
+
+    publish:test:
+        desc: Publish the package to test pypi using uv
+        cmds:
+            - uv publish --index testpypi
+
+    git:push:
+        desc: Publish the package to test pypi using uv
+        cmds:
+            - uv run git push --follow-tags origin $(shell git rev-parse --abbrev-ref HEAD)
+
+    check:
+        desc: Run Format, lint, test, run pre-commit hooks, and check type hints
+        cmds:
+            - uv run ruff format .
+            - uv run ruff check --fix --exit-zero
+            - uv run pre-commit run --all-files
+            - uv run mypy .
+            - "{{.MANAGE}} test"
+
+    coverage:
+        desc: Run coverage report
+        cmds:
+            - "coverage run manage.py test"
+            - "coverage html"
+            - echo "View coverage at htmlcov/index.html"
+
+    test:
+        cmds:
+            - uv run pytest --cov=. --cov-report term:skip-covered --cov-report=html .
+
+    profiling:
+        cmds:
+            - uv run python -m cProfile -o profile -m pytest -l && uv run gprof2dot -f pstats profile | dot -Tpng -o profile.png
+
+    init:
+        desc: Initialize the project (venv, install, migrate, etc.)
+        cmds:
+            - task: install
+            - task: migrate
+            - task: createsuperuser
+            - task: start:dev
+
+    # -----------------------
+    # 🧬 Django Commands
+    # -----------------------
+    start:prod:
+        desc: Run production server using Gunicorn with Uvicorn workers
+        cmds:
+            - gunicorn {{.PROJECT_NAME}}.asgi:application -k uvicorn.workers.UvicornWorker -b 0.0.0.0:8000
+
+    start:dev:
+        label: Dev Server
+        desc: Run dev server with uvicorn
+        aliases: [rs, serve, dev]
+        preconditions:
+            - sh: "[ -d .venv ]"
+              msg: "Missing virtual environment."
+            - sh: "[ -f .env ]"
+              msg: "Missing .env file."
+        # watch: true
+        # silent: true
+        cmds:
+            # - task: venv:activate
+            - "uvicorn {{.PROJECT_NAME}}.asgi:application --host 0.0.0.0 --port 8000 --reload --reload-dir project --reload-include *.html,*.css,*.js --log-level debug"
+            # - task: venv:deactivate
+
+    migrate:
+        desc: Apply migrations
+        aliases: [mg]
+        watch: false
+        cmds:
+            - "{{.MANAGE}} migrate"
+
+    makemigrations:
+        desc: Make new migrations
+        aliases: [mkm]
+        cmds:
+            - "{{.MANAGE}} makemigrations"
+
+    makemigrate:
+        desc: Run makemigrations and migrate together
+        # pre: [venv:activate]
+        aliases: [migrateall, mm]
+        cmds:
+            - task: makemigrations
+            - task: migrate
+        # post: [venv:deactivate]
+
+    createsuperuser:
+        desc: Create a superuser
+        cmds:
+            - "{{.MANAGE}} createsuperuser"
+
+    shell:
+        desc: Open Django shell
+        cmds:
+            - "{{.MANAGE}} shell_plus"
+
+    fixtures:dump:
+        desc: Dump data to fixtures/initial.json
+        vars:
+            FILE: fixtures/backup-{{now | date "20060102-150405"}}.json
+        cmds:
+            # - mkdir -p fixtures
+            # - "{{.MANAGE}} dumpdata --indent 2 > fixtures/initial.json"
+            - echo "📦 Dumping to {{.FILE}}"
+            # - . .venv/Scripts/activate && python manage.py dumpdata --indent 2 > {{.FILE}}
+            # - "{{.MANAGE}} dumpdata --natural-foreign --indent 2 -e auth.permission -e contenttypes -e wagtailcore.GroupCollectionPermission -e wagtailimages.rendition -e sessions -e wagtailsearch.indexentry -e wagtailsearch.sqliteftsindexentry -e wagtailcore.referenceindex -e wagtailcore.pagesubscription > {{.FILE}}"
+            - "{{.MANAGE}} dumpdata --natural-foreign --indent 2 -e auth.permission -e contenttypes -e wagtailcore.GroupCollectionPermission -e wagtailimages.rendition -e sessions -e wagtailsearch.indexentry -e wagtailcore.referenceindex -e wagtailcore.pagesubscription > {{.FILE}}"
+
+    fixtures:load:
+        desc: Load Fixtures
+        cmds:
+            - "{{.MANAGE}} loaddata fixtures/backup.json"
+
+    deploy:dev:
+        desc: Prepare for production deployment
+        cmds:
+            - task: format
+            - task: collectstatic
+            - task: migrate
+            - task: check
+            - "{{.MANAGE}} check"
+
+    deploy:deploy:
+        desc: Prepare for production deployment
+        cmds:
+            - task: deploy:dev
+            - "{{.MANAGE}} check --deploy"
+
+    # -----------------------
+    # 🧾 Static & Media
+    # -----------------------
+    collectstatic:
+        desc: Collect static files
+        cmds:
+            - "{{.MANAGE}} collectstatic --noinput"
+
+    # -----------------------
+    # 🐘 DB Backups
+    # -----------------------
+    db-dump:
+        desc: Dump PostgreSQL DB
+        cmds:
+            - pg_dump -U postgres -d dbname -F c -f backup.dump
+
+    db-restore:
+        desc: Restore PostgreSQL DB
+        cmds:
+            - pg_restore -U postgres -d dbname --clean --create backup.dump
+
+    # -----------------------
+    # 🧽 Cleaning
+    # -----------------------
+    clean:
+        desc: Remove pyc files and __pycache__
+        cmds:
+            - find . -name "*.pyc" -delete
+            - find . -name "__pycache__" -exec rm -r {} +
+
+    env:
+        desc: Generate a sample .env file
+        status:
+            - test -f sample.env
+        cmds:
+            - |
+                cat <<EOF > sample.env
+                DEBUG=True
+                SECRET_KEY=your-secret-key
+                ALLOWED_HOSTS=localhost,127.0.0.1
+                DATABASE_URL=postgres://user:pass@localhost:5432/dbname
+                EOF
+
+    # ----------------------------
+    # 🐳 Docker
+    # ----------------------------
+    docker:up:
+        desc: Start Docker containers
+        cmds:
+            - docker compose up -d
+
+    docker:down:
+        desc: Stop Docker containers
+        cmds:
+            - docker compose down
+
+    docker:rebuild:
+        desc: Rebuild containers
+        cmds:
+            - docker compose up -d --build
+
+    docker:logs:
+        desc: Show Docker logs
+        cmds:
+            - docker compose logs -f
+
+    docker:shell:
+        desc: Docker Compose Shell
+        cmds:
+            - docker compose run web bash

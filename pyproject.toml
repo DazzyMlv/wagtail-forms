@@ -1,20 +1,14 @@
 [project]
 name = "wagtail-forms"
-version = "0.1.0"
-description = "Wagtail Forms."
+version = "0.0.0"
+description = "Reusable Wagtail/Django lib providing flexible forms."
 authors = [
-    { name = "Malvin Ndip", email = "23006212+DazzyMlv@users.noreply.github.com" },
+    { name = "Dazzy Mlv", email = "23006212+DazzyMlv@users.noreply.github.com" },
 ]
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-keywords = [
-    "wagtail",
-    "forms",
-    "blocks",
-    "django",
-    "malvin ndip",
-]
+keywords = ["wagtail", "forms", "submissions", "blocks", "django"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Web Environment",
@@ -42,9 +36,7 @@ classifiers = [
     "Topic :: System :: Software Distribution",
     "Typing :: Typed",
 ]
-dependencies = [
-    "wagtail>=6.4.0",
-]
+dependencies = ["wagtail>=6.4.0"]
 
 
 [project.urls]
@@ -58,7 +50,6 @@ documentation = "https://github.com/dazzymlv/wagtail-forms/blob/main/README.md"
 dev = [
     "build>=1.2.2.post1",
     "gprof2dot>=2025.4.14",
-    "keepachangelog>=2.0.0",
     "mypy>=1.15.0",
     "pre-commit-hooks>=5.0.0",
     "pre-commit>=4.2.0",
@@ -70,25 +61,21 @@ dev = [
     "wagtail-forms",
     "wagtail>=6.4.3",
 ]
-test = [
-    "pytest>=8.3.5",
-    "pytest-cov>=6.1.1",
-    "tox>=4.25.0",
-]
+test = ["pytest>=8.3.5", "pytest-cov>=6.1.1", "tox>=4.25.0"]
 
 [build-system]
 requires = ["setuptools", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.taskipy.tasks]
-build = {cmd = "uv build", help = "Build package using uv" }
+build = { cmd = "uv build", help = "Build package using uv" }
 default = "task --list"
-format = {cmd = "uv run ruff format . && uv run ruff check --fix --exit-zero && uv run pre-commit run --all-files && uv run mypy .", help = "Format, lint, run pre-commit hooks, and check type hints" }
-install = {cmd = "uv sync --group dev --group test", help = "Install development and test dependencies using uv" }
+format = { cmd = "uv run ruff format . && uv run ruff check --fix --exit-zero && uv run pre-commit run --all-files && uv run mypy .", help = "Format, lint, run pre-commit hooks, and check type hints" }
+install = { cmd = "uv sync --group dev --group test", help = "Install development and test dependencies using uv" }
 install_editable = "uv add --dev --editable ."
 profiling = "uv run python -m cProfile -o profile -m pytest -l && uv run gprof2dot -f pstats profile | dot -Tpng -o profile.png"
-publish = {cmd = "uv publish --index pypi", help = "Publish the package to pypi using uv" }
-publish-test = {cmd = "uv publish --index testpypi", help = "Publish the package to test pypi using uv" }
+publish = { cmd = "uv publish --index pypi", help = "Publish the package to pypi using uv" }
+publish-test = { cmd = "uv publish --index testpypi", help = "Publish the package to test pypi using uv" }
 push = "uv run git push --follow-tags origin $(shell git rev-parse --abbrev-ref HEAD) && git push origin --tags"
 test = "uv run pytest --cov=. --cov-report term:skip-covered --cov-report=html ."
 
@@ -109,7 +96,7 @@ default = true
 name = "pypi"
 url = "https://pypi.org/simple/"
 publish-url = "https://upload.pypi.org/legacy/"
-explicit = false # This is the default
+explicit = false                                # This is the default
 
 [tool.pvm]
 version-files = [
@@ -127,10 +114,7 @@ deps = [
     "pytest",
     # "tomli; python_version < '3.11'"
 ]
-commands = [
-    "coverage run -m pytest",
-    "coverage report",
-]
+commands = ["coverage run -m pytest", "coverage report"]
 
 [tool.tox.envs.py313]
 deps = ["pytest"]
@@ -177,11 +161,7 @@ ignore = [
 inline-quotes = "single"
 
 [tool.coverage.run]
-omit = [
-    "*/__main__.py",
-    "*/base.py",
-    "*/tests/*",
-]
+omit = ["*/__main__.py", "*/base.py", "*/tests/*"]
 
 [tool.coverage.report]
 exclude_lines = [
