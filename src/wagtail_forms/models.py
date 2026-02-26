@@ -126,26 +126,26 @@ class FormSubmission(SubmissionMetadataMixin, models.Model):
                 if isinstance(val, list):
                     val = ', '.join(val)
                 form_data[self.humanize_key(field)] = val
-        
+
         return form_data
 
     @property
     def form_data_json(self):
         """Return the form data as a JSON string."""
         return json.dumps(self.form_data, ensure_ascii=False)
-    
+
     @property
     def ua(self) -> ua_parser.Result | None:
         return ua_parser.parse(self.user_agent) if self.user_agent else None
-    
+
     @property
     def browser(self) -> str | None:
         return self.ua.user_agent.family if self.ua and self.ua.user_agent else None
-    
+
     @property
     def device(self) -> str | None:
         return self.ua.os.family if self.ua and self.ua.os else None
-    
+
     @property
     def location(self) -> str | None:
         """Get the location from the IP address using a utility function."""
@@ -153,21 +153,21 @@ class FormSubmission(SubmissionMetadataMixin, models.Model):
         location = get_location_from_ip(self.ip_address) if self.ip_address else None
         if location and location.get('city') and location.get('country'):
             return f"{location['city']}, {location['country']}"
-        
+
         return None
-    
+
     panels = [
         FieldPanel('submitted_at', read_only=True),
         FieldPanel('ip_address', read_only=True),
         FieldPanel('referer', read_only=True),
         FieldPanel('user_agent', read_only=True),
         FieldPanel('form_data', read_only=True),
-        
+
     ]
 
     def __str__(self):
         return f'{self.form.label} #{self.pk}'
-        
+
 
     def get_data(self):
         data = super().get_data()
@@ -199,7 +199,7 @@ class FormSubmission(SubmissionMetadataMixin, models.Model):
 
     def get_form_instance(self) -> forms.Form | None:
         """Return a bound form instance using stored data."""
-        
+
         form_class = self.get_form_class()
         if not form_class:
             return None
