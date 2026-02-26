@@ -36,7 +36,11 @@ classifiers = [
     "Topic :: System :: Software Distribution",
     "Typing :: Typed",
 ]
-dependencies = ["wagtail>=6.4.0"]
+dependencies = [
+    "httpx>=0.28.1",
+    "ua-parser[regex]>=1.0.1",
+    "wagtail>=6.4.0",
+]
 
 
 [project.urls]
@@ -69,8 +73,8 @@ build-backend = "setuptools.build_meta"
 [tool.uv]
 package = true
 
-[tool.uv.sources.wagtail-forms]
-workspace = true
+[tool.uv.sources]
+wagtail-forms = { workspace = true, editable = true }
 
 [[tool.uv.index]]
 name = "testpypi"
@@ -84,6 +88,11 @@ name = "pypi"
 url = "https://pypi.org/simple/"
 publish-url = "https://upload.pypi.org/legacy/"
 explicit = false                                # This is the default
+
+[tool.uv.workspace]
+members = [
+    ".",
+]
 
 [tool.pvm]
 version-files = [
@@ -182,4 +191,7 @@ wagtail_forms = [
     "tests/*",
     "uv.lock",
     "example/*",
+    "manage.py",
+    ".pre-commit-config.yaml",
+    "Taskfile.yml",
 ]
